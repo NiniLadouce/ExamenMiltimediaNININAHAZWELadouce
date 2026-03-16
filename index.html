@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="LadouceMedia - Plateforme multimédia premium pour explorer vidéos, audio, images, animations, textes et jeux interactifs.">
+    <title>LadouceMedia - Votre Centre Multimédia Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #1a0a0a;
+            --bg-secondary: #2a1212;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --bg-card-hover: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #fff5f0;
+            --text-secondary: #aa9988;
+            --accent-violet: #8b1a2b;
+            --accent-cyan: #7ecb20;
+            --accent-emerald: #7ecb20;
+            --accent-rose: #8b1a2b;
+            --accent-amber: #d2691e;
+            --accent-blue: #a0522d;
+            --gradient-hero: linear-gradient(135deg, #2d0a0a 0%, #1a0f05 50%, #0a1a08 100%);
+            --gradient-violet: linear-gradient(135deg, #8b1a2b, #6b0f1e);
+            --gradient-cyan: linear-gradient(135deg, #7ecb20, #5fa318);
+            --gradient-emerald: linear-gradient(135deg, #7ecb20, #5fa318);
+            --gradient-rose: linear-gradient(135deg, #8b1a2b, #6b0f1e);
+            --gradient-amber: linear-gradient(135deg, #d2691e, #8b4513);
+            --gradient-blue: linear-gradient(135deg, #a0522d, #8b4513);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --shadow-glow: 0 0 40px rgba(139, 26, 43, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-orbs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-orbs .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: orbFloat 20s ease-in-out infinite;
+        }
+
+        .bg-orbs .orb:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: #8b1a2b;
+            top: -100px;
+            left: -100px;
+        }
+
+        .bg-orbs .orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: #7ecb20;
+            top: 50%;
+            right: -100px;
+            animation-delay: -7s;
+        }
+
+        .bg-orbs .orb:nth-child(3) {
+            width: 350px;
+            height: 350px;
+            background: #d2691e;
+            bottom: -50px;
+            left: 30%;
+            animation-delay: -14s;
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 30px) scale(0.9);
+            }
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0 2rem;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.3s;
+        }
+
+        .nav-brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-violet), var(--accent-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-primary);
+            background: rgba(139, 92, 246, 0.15);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 2rem 40px;
+            position: relative;
+            z-index: 1;
+            background: var(--gradient-hero);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(139, 92, 246, 0.12);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--accent-violet);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #c4b5fd 50%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 550px;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        /* ===== SECTION ===== */
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 3rem 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title .icon {
+            font-size: 1.5rem;
+        }
+
+        /* ===== CATEGORY GRID ===== */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: rgba(139, 92, 246, 0.3);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .category-card .card-image {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .category-card .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover .card-image img {
+            transform: scale(1.08);
+        }
+
+        .category-card .card-image .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 26, 0.85) 0%, transparent 60%);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-body h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .card-body p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        .card-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.15);
+        }
+
+        .card-btn .arrow {
+            transition: transform 0.3s;
+        }
+
+        .card-btn:hover .arrow {
+            transform: translateX(3px);
+        }
+
+        /* ===== MEDIA PAGE ===== */
+        .media-page {
+            display: none;
+            position: relative;
+            z-index: 1;
+            padding: 100px 2rem 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .media-page.active {
+            display: block;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--bg-card-hover);
+            border-color: #8b1a2b;
+        }
+
+        .page-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .media-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .media-card:hover {
+            border-color: rgba(139, 26, 43, 0.3);
+            box-shadow: 0 0 25px rgba(139, 26, 43, 0.12);
+        }
+
+        .media-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .media-card .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        video,
+        audio {
+            width: 100%;
+            border-radius: var(--radius-md);
+            margin-top: 0.5rem;
+        }
+
+        video {
+            background: #000;
+        }
+
+        audio {
+            filter: hue-rotate(250deg);
+        }
+
+        /* ===== IMAGE GALLERY ===== */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 26, 0.7) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* ===== LIGHTBOX ===== */
+        #lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        #lightbox.active {
+            display: flex;
+        }
+
+        #lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: var(--radius-md);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .lightbox-close:hover {
+            background: var(--accent-rose);
+        }
+
+        /* ===== ANIMATION PAGE ===== */
+        .anim-canvas {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            min-height: 250px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .anim-btn {
+            margin-top: 1rem;
+            padding: 8px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .anim-btn:hover {
+            background: var(--accent-violet);
+            border-color: var(--accent-violet);
+        }
+
+        /* CSS Animations */
+        .bouncing-ball {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-violet);
+            animation: animBounce 1.2s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+        }
+
+        @keyframes animBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-80px);
+            }
+        }
+
+        .spinning-cube {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-cyan);
+            border-radius: 12px;
+            animation: spinCube 3s linear infinite;
+            box-shadow: 0 0 25px rgba(126, 203, 32, 0.4);
+        }
+
+        @keyframes spinCube {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .pulsing-ring {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-emerald);
+            animation: pulseRing 2s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(126, 203, 32, 0.3);
+        }
+
+        @keyframes pulseRing {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.4);
+                opacity: 0.3;
+            }
+        }
+
+        .color-morph {
+            width: 90px;
+            height: 90px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            background: var(--accent-rose);
+            animation: morph 4s ease-in-out infinite, colorShift 6s linear infinite;
+        }
+
+        @keyframes morph {
+
+            0%,
+            100% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            }
+
+            25% {
+                border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%;
+            }
+
+            50% {
+                border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
+            }
+
+            75% {
+                border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%;
+            }
+        }
+
+        @keyframes colorShift {
+            0% {
+                background: var(--accent-rose);
+            }
+
+            33% {
+                background: var(--accent-amber);
+            }
+
+            66% {
+                background: var(--accent-blue);
+            }
+
+            100% {
+                background: var(--accent-rose);
+            }
+        }
+
+        .paused {
+            animation-play-state: paused !important;
+        }
+
+        /* ===== TEXT PAGE ===== */
+        .text-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .text-card.text-animated {
+            animation: textCardSlideIn 0.7s ease-out forwards;
+        }
+
+        .text-card.text-animated:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .text-card.text-animated:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .text-card.text-animated:nth-child(4) {
+            animation-delay: 0.45s;
+        }
+
+        @keyframes textCardSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .text-card:hover {
+            border-color: rgba(210, 105, 30, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(210, 105, 30, 0.1);
+        }
+
+        .text-card .text-category {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .text-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            overflow: hidden;
+        }
+
+        .text-card h3 .typewriter {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid var(--accent-amber);
+            animation: typewriter 2s steps(30) forwards, blinkCaret 0.7s step-end infinite;
+            width: 0;
+        }
+
+        @keyframes typewriter {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blinkCaret {
+
+            0%,
+            100% {
+                border-color: var(--accent-amber);
+            }
+
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        .text-card .author {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+        }
+
+        .text-card.text-animated .author {
+            animation: fadeSlideIn 0.5s ease-out 0.6s forwards;
+        }
+
+        .text-card .text-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            max-height: 120px;
+            overflow: hidden;
+            position: relative;
+            transition: max-height 0.5s ease;
+            opacity: 0;
+        }
+
+        .text-card.text-animated .text-content {
+            animation: fadeSlideIn 0.6s ease-out 0.8s forwards;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .text-card .text-content.expanded {
+            max-height: 2000px;
+        }
+
+        .text-card .read-more-btn {
+            margin-top: 0.8rem;
+            background: none;
+            border: none;
+            color: var(--accent-amber);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+            padding: 0;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .text-card .read-more-btn:hover {
+            color: #e8832a;
+            transform: translateX(4px);
+        }
+
+        /* Animated underline for text content lines */
+        .text-line {
+            display: inline;
+            background-image: linear-gradient(transparent 60%, rgba(210, 105, 30, 0.15) 60%);
+            background-size: 0% 100%;
+            background-repeat: no-repeat;
+            transition: background-size 0.8s ease;
+        }
+
+        .text-card.text-animated .text-line {
+            background-size: 100% 100%;
+        }
+
+        /* ===== GAMES PAGE ===== */
+        .game-container {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .game-container h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-container .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Tic-Tac-Toe */
+        #ttt-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            max-width: 300px;
+            margin: 0 auto 1rem;
+        }
+
+        .ttt-cell {
+            aspect-ratio: 1;
+            border-radius: var(--radius-md);
+            background: rgba(139, 26, 43, 0.15);
+            border: 2px solid rgba(139, 26, 43, 0.3);
+            cursor: pointer;
+            font-size: 2.2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            user-select: none;
+            color: var(--text-primary);
+        }
+
+        .ttt-cell:hover {
+            background: rgba(139, 26, 43, 0.25);
+            border-color: #8b1a2b;
+        }
+
+        .ttt-cell.x-mark {
+            color: #8b1a2b;
+        }
+
+        .ttt-cell.o-mark {
+            color: #7ecb20;
+        }
+
+        .ttt-cell.win-cell {
+            background: rgba(126, 203, 32, 0.2);
+            border-color: #7ecb20;
+        }
+
+        .game-score {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .game-score span {
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+
+        /* Reaction Game */
+        #reaction-zone {
+            width: 100%;
+            min-height: 250px;
+            border-radius: var(--radius-md);
+            background: var(--accent-rose);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        #reaction-zone.waiting {
+            background: var(--accent-rose);
+        }
+
+        #reaction-zone.ready {
+            background: var(--accent-emerald);
+        }
+
+        /* Snake Game */
+        #snake-canvas {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--glass-border);
+            display: block;
+            margin: 0 auto 1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #8b1a2b, #7ecb20);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.5s ease-out both;
+        }
+
+        .fade-in-1 {
+            animation-delay: 0.05s;
+        }
+
+        .fade-in-2 {
+            animation-delay: 0.1s;
+        }
+
+        .fade-in-3 {
+            animation-delay: 0.15s;
+        }
+
+        .fade-in-4 {
+            animation-delay: 0.2s;
+        }
+
+        .fade-in-5 {
+            animation-delay: 0.25s;
+        }
+
+        .fade-in-6 {
+            animation-delay: 0.3s;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .media-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .image-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            #memory-board {
+                grid-template-columns: repeat(4, 1fr);
+                max-width: 300px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* ===== HAMBURGER MENU ===== */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 101;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 3px;
+            background: var(--text-primary);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 26, 0.97);
+            backdrop-filter: blur(20px);
+            z-index: 99;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .mobile-menu a:hover,
+        .mobile-menu a.active {
+            color: var(--text-primary);
+            background: rgba(139, 26, 43, 0.2);
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-violet);
+            border: none;
+            color: #fff;
+            font-size: 1.3rem;
+            cursor: pointer;
+            z-index: 90;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s;
+            box-shadow: 0 4px 20px rgba(139, 26, 43, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scroll-top-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .scroll-top-btn:hover {
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        /* ===== STATS SECTION ===== */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(139, 26, 43, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .stat-card .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .stat-number {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-violet), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-card .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        /* ===== ENHANCED FOOTER ===== */
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: var(--accent-violet);
+            border-color: var(--accent-violet);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--glass-border);
+            padding-top: 1.5rem;
+            text-align: center;
+        }
+
+        /* ===== LOADING OVERLAY ===== */
+        .page-loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1.5rem;
+            transition: opacity 0.5s;
+        }
+
+        .page-loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--glass-border);
+            border-top-color: var(--accent-violet);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loader-text {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, var(--accent-violet), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ===== LIGHTBOX NAV ===== */
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--accent-violet);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        /* ===== AUDIO CARD COVER ===== */
+        .audio-cover {
+            width: 100%;
+            height: 120px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .audio-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .audio-cover .audio-icon {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            background: rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loading Overlay -->
+    <div class="page-loader" id="page-loader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">LadouceMedia</div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="bg-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-brand" onclick="showHomePage()">LadouceMedia</div>
+        <div class="nav-links">
+            <a href="#" class="active" onclick="showHomePage()" id="nav-home">Accueil</a>
+            <a href="#" onclick="showMediaPage('video-page')" id="nav-video">Vidéos</a>
+            <a href="#" onclick="showMediaPage('audio-page')" id="nav-audio">Audio</a>
+            <a href="#" onclick="showMediaPage('image-page')" id="nav-image">Images</a>
+            <a href="#" onclick="showMediaPage('animation-page')" id="nav-animation">Animations</a>
+            <a href="#" onclick="showMediaPage('text-page')" id="nav-text">Textes</a>
+            <a href="#" onclick="showMediaPage('games-page')" id="nav-games">Jeux</a>
+        </div>
+        <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#" class="active" onclick="mobileNav('home')">🏠 Accueil</a>
+        <a href="#" onclick="mobileNav('video-page')">🎬 Vidéos</a>
+        <a href="#" onclick="mobileNav('audio-page')">🎵 Audio</a>
+        <a href="#" onclick="mobileNav('image-page')">📸 Images</a>
+        <a href="#" onclick="mobileNav('animation-page')">✨ Animations</a>
+        <a href="#" onclick="mobileNav('text-page')">📖 Textes</a>
+        <a href="#" onclick="mobileNav('games-page')">🎮 Jeux</a>
+    </div>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div id="home-page">
+        <section class="hero">
+            <div class="hero-badge"><span class="dot"></span> Plateforme Multimédia Premium</div>
+            <h1>Explorez le monde<br>du multimédia</h1>
+            <p>Découvrez des vidéos, de la musique, des images, des animations, des textes et des jeux — tout en un seul
+                endroit.</p>
+        </section>
+
+        <div class="section">
+            <div class="section-title"><span class="icon">🎯</span> Choisissez votre expérience</div>
+            <div class="category-grid">
+                <!-- Vidéos -->
+                <div class="category-card fade-in fade-in-1" onclick="showMediaPage('video-page')" id="card-video">
+                    <div class="card-image">
+                        <img src="Image/giphy1.gif" alt="Vidéos">
+                        <div class="card-overlay"></div>
+                        <span class="card-badge" style="background:var(--gradient-violet)">Populaire</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>🎬 Vidéos</h3>
+                        <p>Collection de vidéos captivantes — clips musicaux, nature et plus encore.</p>
+                        <button class="card-btn" style="background:var(--gradient-violet)">Explorer <span
+                                class="arrow">→</span></button>
+                    </div>
+                </div>
+
+                <!-- Audio -->
+                <div class="category-card fade-in fade-in-2" onclick="showMediaPage('audio-page')" id="card-audio">
+                    <div class="card-image">
+                        <img src="Image/aud1.gif" alt="Audio">
+                        <div class="card-overlay"></div>
+                        <span class="card-badge" style="background:var(--gradient-cyan)">Musique</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>🎵 Audio</h3>
+                        <p>Écoutez notre sélection de sons gospel et mélodies inspirantes.</p>
+                        <button class="card-btn" style="background:var(--gradient-cyan)">Explorer <span
+                                class="arrow">→</span></button>
+                    </div>
+                </div>
+
+                <!-- Images -->
+                <div class="category-card fade-in fade-in-3" onclick="showMediaPage('image-page')" id="card-images">
+                    <div class="card-image">
+                        <img src="Image/1.jpg" alt="Images">
+                        <div class="card-overlay"></div>
+                        <span class="card-badge" style="background:var(--gradient-emerald)">Galerie</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>📸 Images</h3>
+                        <p>Parcourez une galerie de Mes Photos.</p>
+                        <button class="card-btn" style="background:var(--gradient-emerald)">Explorer <span
+                                class="arrow">→</span></button>
+                    </div>
+                </div>
+
+                <!-- Animations -->
+                <div class="category-card fade-in fade-in-4" onclick="showMediaPage('animation-page')"
+                    id="card-animation">
+                    <div class="card-image">
+                        <img src="Image/anime2.gif" alt="Animations">
+                        <div class="card-overlay"></div>
+                        <span class="card-badge" style="background:var(--gradient-rose)">Interactif</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>✨ Animations</h3>
+                        <p>Visualisez des animations SVG et CSS interactives fascinantes.</p>
+                        <button class="card-btn" style="background:var(--gradient-rose)">Explorer <span
+                                class="arrow">→</span></button>
+                    </div>
+                </div>
+
+                <!-- Textes -->
+                <div class="category-card fade-in fade-in-5" onclick="showMediaPage('text-page')" id="card-text">
+                    <div class="card-image">
+                        <img src="Image/giphy (5).gif" alt="Textes">
+                        <div class="card-overlay"></div>
+                        <span class="card-badge" style="background:var(--gradient-amber)">Nouveau</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>📖 Textes</h3>
+                        <p>Lisez des poèmes, des citations inspirantes et des articles captivants.</p>
+                        <button class="card-btn" style="background:var(--gradient-amber)">Explorer <span
+                                class="arrow">→</span></button>
+                    </div>
+                </div>
+
+                <!-- Jeux -->
+                <div class="category-card fade-in fade-in-6" onclick="showMediaPage('games-page')" id="card-games">
+                    <div class="card-image">
+                        <img src="Image/giphy (4).gif" alt="Jeux">
+                        <div class="card-overlay"></div>
+                        <span class="card-badge" style="background:var(--gradient-blue)">Nouveau</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>🎮 Jeux</h3>
+                        <p>Jouez à des jeux interactifs — Tic-Tac-Toe, réflexes et Snake classique.</p>
+                        <button class="card-btn" style="background:var(--gradient-blue)">Explorer <span
+                                class="arrow">→</span></button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-icon">🎬</div>
+                    <div class="stat-number" data-target="5">0</div>
+                    <div class="stat-label">Vidéos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎵</div>
+                    <div class="stat-number" data-target="15">0</div>
+                    <div class="stat-label">Pistes Audio</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📸</div>
+                    <div class="stat-number" data-target="22">0</div>
+                    <div class="stat-label">Images</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎮</div>
+                    <div class="stat-number" data-target="3">0</div>
+                    <div class="stat-label">Jeux</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VIDEO PAGE ==================== -->
+    <div id="video-page" class="media-page">
+        <div class="page-header">
+            <a class="back-btn" onclick="showHomePage()">← Retour</a>
+            <h2 class="page-title">🎬 Vidéos</h2>
+        </div>
+        <div class="media-grid">
+            <div class="media-card">
+                <h3>Nature en mouvement</h3>
+                <p class="subtitle">Vidéo relaxante de la nature</p>
+                <video controls>
+                    <source src="https://samplelib.com/lib/preview/mp4/sample-5s.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="media-card">
+                <h3>Zoé — MTC</h3>
+                <p class="subtitle">Clip musical romantique</p>
+                <video controls>
+                    <source src="Videos/yt5s.com-MTC - Zoé (Official Music Video)-(720p).mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="media-card">
+                <h3>Omega — Victorious Team</h3>
+                <p class="subtitle">Musique Gospel</p>
+                <video controls>
+                    <source src="Videos/yt5s.com-Victorious Team - Omega (Official music video)-(720p).mp4"
+                        type="video/mp4">
+                </video>
+            </div>
+            <div class="media-card">
+                <h3>Nzayivuga — Prosper Nkomezi</h3>
+                <p class="subtitle">Gospel Rwandais</p>
+                <video controls>
+                    <source src="Videos/yt5s.com-NZAYIVUGA by Prosper Nkomezi ( Official video 2020 )(720p).mp4"
+                        type="video/mp4">
+                </video>
+            </div>
+            <div class="media-card">
+                <h3>Baraka — Victorious Team</h3>
+                <p class="subtitle">Gospel Puissant</p>
+                <video controls>
+                    <source src="Videos/yt5s.com-Victorious Team Baraka(Official music video)-(720p).mp4"
+                        type="video/mp4">
+                </video>
+            </div>
+            <div class="media-card">
+                <h3>Zion — Victorious Team</h3>
+                <p class="subtitle">Gospel Inspirant</p>
+                <video controls>
+                    <source src="Videos/yt5s.com-Zion - Victorious Team (Official Video)-(720p60).mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== AUDIO PAGE ==================== -->
+    <div id="audio-page" class="media-page">
+        <div class="page-header">
+            <a class="back-btn" onclick="showHomePage()">← Retour</a>
+            <h2 class="page-title">🎵 Audio</h2>
+        </div>
+        <div class="media-grid">
+            <div class="media-card">
+                <h3>Amejibu Maombi</h3>
+                <p class="subtitle">Agape Gospel Band ft Rehema Simfukwe</p>
+                <audio controls>
+                    <source src="GOSPEL/Agape Gospel Band Ft Rehema Simfukwe  Amejibu Maombi Live Music Video.mp3"
+                        type="audio/mpeg">
+                </audio>
+            </div>
+            <div class="media-card">
+                <h3>My God is Bigger</h3>
+                <p class="subtitle">Best Emily — Lyrics Visualizer</p>
+                <audio controls>
+                    <source src="GOSPEL/Best Emily My God is biggerLyrics Visualizer.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            <div class="media-card">
+                <h3>Ndagushima</h3>
+                <p class="subtitle">Dudu T Niyukuri — Video Lyrics</p>
+                <audio controls>
+                    <source src="GOSPEL/NDAGUSHIMA VIDEO LYRCS BY DUDU T NIYUKURI.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            <div class="media-card">
+                <h3>Urashoboye</h3>
+                <p class="subtitle">Dudu T Niyukuri</p>
+                <audio controls>
+                    <source src="GOSPEL/Urashoboye by dudu t niyukuri.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            <div class="media-card">
+                <h3>Umwami Yesu</h3>
+                <p class="subtitle">Alexis Dusabe</p>
+                <audio controls>
+                    <source src="GOSPEL/Alexis DusabeUmwami Yesu.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            <div class="media-card">
+                <h3>Kuki Turira</h3>
+                <p class="subtitle">Dusabe Alexis</p>
+                <audio controls>
+                    <source src="GOSPEL/Dusabe Alexis Kuki Turira.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            <div class="media-card">
+                <h3>Ibyiringiro</h3>
+                <p class="subtitle">Alexis Dusabe — Official Video Lyrics</p>
+                <audio controls>
+                    <source src="GOSPEL/IbyiringiroAlexiDusabe Official Video lyrics.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            <div class="media-card">
+                <h3>Jesus Paid It All</h3>
+                <p class="subtitle">Kim Walker-Smith — Worship Circle Hymns</p>
+                <audio controls>
+                    <source src="GOSPEL/Jesus Paid It All  Kim WalkerSmith  Worship Circle Hymns.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            <div class="media-card">
+                <h3>Nganirira Ibya Yesu</h3>
+                <p class="subtitle">Alexis Dusabe — Official Lyrics 2017</p>
+                <audio controls>
+                    <source src="GOSPEL/NGANIRIRA IBYA YESU by Alexis DUSABE Official Lyrics 2017.mp3"
+                        type="audio/mpeg">
+                </audio>
+            </div>
+            <div class="media-card">
+                <h3>Ninde Wamvuguruza</h3>
+                <p class="subtitle">Alexis Dusabe</p>
+                <audio controls>
+                    <source src="GOSPEL/NINDE WAMVUGURUZA By Alexis DUSABE.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            <div class="media-card">
+                <h3>Njyana I Gorogota</h3>
+                <p class="subtitle">Alexis Dusabe</p>
+                <audio controls>
+                    <source src="GOSPEL/Njyana I Gorogota by Alexis Dusabe.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            <div class="media-card">
+                <h3>Neema Yako</h3>
+                <p class="subtitle">Rehema Simfukwe — Live Music Video</p>
+                <audio controls>
+                    <source src="GOSPEL/Rehema Simfukwe  Neema Yako Live Music Video .mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            <div class="media-card">
+                <h3>Umuyoboro</h3>
+                <p class="subtitle">Dusabe Alexis</p>
+                <audio controls>
+                    <source src="GOSPEL/Umuyoboro Dusabe Alexis.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            <div class="media-card">
+                <h3>Uwiteka ni we Mwungeri Wanjye</h3>
+                <p class="subtitle">Alexis Dusabe</p>
+                <audio controls>
+                    <source src="GOSPEL/Uwiteka ni we mwungeri wanjye by Alexis Dusabe.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            <div class="media-card">
+                <h3>Wahinduye Ibihe</h3>
+                <p class="subtitle">Chryso Ndasingwa — Official Video</p>
+                <audio controls>
+                    <source src="GOSPEL/Wahinduye Ibihe official video  Chryso Ndasingwa.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== IMAGE PAGE ==================== -->
+    <div id="image-page" class="media-page">
+        <div class="page-header">
+            <a class="back-btn" onclick="showHomePage()">← Retour</a>
+            <h2 class="page-title">📸 Images</h2>
+        </div>
+        <div class="image-gallery">
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/1.jpg" alt="Mes Photo">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/2.jpg" alt="Mes Photo">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/4.jpg" alt="Mes Photo">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/5.jpg" alt="Mes Photo">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/6.jpg" alt="Paysage">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/7.jpg" alt="Paysage">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/8.jpg" alt="Naturelle">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/10.jpg" alt="Naturelle">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/11.jpg" alt="Naturelle">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/13.jpg" alt="Naturelle">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/14.jpg" alt="Naturelle">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/15.jpg" alt="Naturelle">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/16.jpg" alt="Naturelle">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/17.jpg" alt="Naturelle">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/18.jpg" alt="Naturelle">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/19.jpg" alt="Naturelle">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/20.jpg" alt="Naturelle">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/21.jpg" alt="Naturelle">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="Image/22.jpg" alt="Naturelle">
+                <div class="gallery-overlay"><span>🔍 Agrandir</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ANIMATION PAGE ==================== -->
+    <div id="animation-page" class="media-page">
+        <div class="page-header">
+            <a class="back-btn" onclick="showHomePage()">← Retour</a>
+            <h2 class="page-title">✨ Animations</h2>
+        </div>
+        <div class="media-grid">
+            <div class="media-card">
+                <h3>Balle Rebondissante</h3>
+                <p class="subtitle">Animation CSS — mouvement vertical</p>
+                <div class="anim-canvas">
+                    <div class="bouncing-ball" id="anim1"></div>
+                </div>
+                <button class="anim-btn" onclick="toggleAnim('anim1')">⏯ Pause / Play</button>
+            </div>
+            <div class="media-card">
+                <h3>Cube Tournant</h3>
+                <p class="subtitle">Rotation infinie — CSS3</p>
+                <div class="anim-canvas">
+                    <div class="spinning-cube" id="anim2"></div>
+                </div>
+                <button class="anim-btn" onclick="toggleAnim('anim2')">⏯ Pause / Play</button>
+            </div>
+            <div class="media-card">
+                <h3>Anneau Pulsant</h3>
+                <p class="subtitle">Animation de pulsation — CSS3</p>
+                <div class="anim-canvas">
+                    <div class="pulsing-ring" id="anim3"></div>
+                </div>
+                <button class="anim-btn" onclick="toggleAnim('anim3')">⏯ Pause / Play</button>
+            </div>
+            <div class="media-card">
+                <h3>Morphing Coloré</h3>
+                <p class="subtitle">Transformation de forme et couleur</p>
+                <div class="anim-canvas">
+                    <div class="color-morph" id="anim4"></div>
+                </div>
+                <button class="anim-btn" onclick="toggleAnim('anim4')">⏯ Pause / Play</button>
+            </div>
+            <div class="media-card">
+                <h3>Animation SVG</h3>
+                <p class="subtitle">Rectangle et cercle animés — SVG</p>
+                <div class="anim-canvas">
+                    <svg width="300" height="200" viewBox="0 0 300 200">
+                        <rect x="30" y="50" width="60" height="60" fill="#8b1a2b" rx="8">
+                            <animate attributeName="x" from="30" to="210" dur="3s" repeatCount="indefinite" />
+                            <animate attributeName="fill" from="#8b1a2b" to="#7ecb20" dur="3s"
+                                repeatCount="indefinite" />
+                        </rect>
+                        <circle cx="150" cy="100" r="20" fill="#7ecb20">
+                            <animate attributeName="r" from="20" to="45" dur="2s" repeatCount="indefinite" />
+                            <animate attributeName="fill" from="#7ecb20" to="#d2691e" dur="2s"
+                                repeatCount="indefinite" />
+                        </circle>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TEXT PAGE ==================== -->
+    <div id="text-page" class="media-page">
+        <div class="page-header">
+            <a class="back-btn" onclick="showHomePage()">← Retour</a>
+            <h2 class="page-title">📖 Textes</h2>
+        </div>
+        <div class="media-grid">
+            <div class="text-card">
+                <span class="text-category"
+                    style="background:rgba(139,92,246,0.15);color:var(--accent-violet)">Poème</span>
+                <h3>L'Aurore de l'Espoir</h3>
+                <p class="author">✍️ Poème original</p>
+                <div class="text-content" id="text1">
+                    Quand le soleil se lève sur les collines,<br>
+                    Il peint le ciel de mille couleurs divines.<br>
+                    L'espoir renaît dans chaque rayon doré,<br>
+                    Et nos cœurs battent pour la liberté.<br><br>
+                    Chaque matin est une page nouvelle,<br>
+                    Un chapitre blanc, une toile si belle.<br>
+                    Écrivons ensemble notre destinée,<br>
+                    Avec amour, courage et vérité.<br><br>
+                    Les étoiles veillent sur nos rêves fragiles,<br>
+                    Et guident nos pas vers des terres fertiles.
+                </div>
+                <button class="read-more-btn" onclick="toggleText('text1')">Lire plus ↓</button>
+            </div>
+            <div class="text-card">
+                <span class="text-category"
+                    style="background:rgba(6,182,212,0.15);color:var(--accent-cyan)">Citation</span>
+                <h3>Citations Inspirantes</h3>
+                <p class="author">✍️ Sagesse universelle</p>
+                <div class="text-content" id="text2">
+                    « La vie est un voyage, pas une destination. » — Ralph Waldo Emerson<br><br>
+                    « Le succès n'est pas final, l'échec n'est pas fatal : c'est le courage de continuer qui compte. » —
+                    Winston Churchill<br><br>
+                    « Soyez le changement que vous voulez voir dans le monde. » — Mahatma Gandhi<br><br>
+                    « L'éducation est l'arme la plus puissante que vous puissiez utiliser pour changer le monde. » —
+                    Nelson Mandela<br><br>
+                    « La seule façon de faire du bon travail, c'est d'aimer ce que vous faites. » — Steve Jobs
+                </div>
+                <button class="read-more-btn" onclick="toggleText('text2')">Lire plus ↓</button>
+            </div>
+            <div class="text-card">
+                <span class="text-category"
+                    style="background:rgba(16,185,129,0.15);color:var(--accent-emerald)">Article</span>
+                <h3>Le Multimédia au XXIe Siècle</h3>
+                <p class="author">✍️ Article éducatif</p>
+                <div class="text-content" id="text3">
+                    Le multimédia désigne l'utilisation combinée de plusieurs formes de médias — texte, audio, images,
+                    animations et vidéo — dans une seule présentation ou un seul produit.<br><br>
+                    Avec l'avènement d'Internet et des technologies numériques, le multimédia est devenu omniprésent.
+                    Des réseaux sociaux aux plateformes de streaming, il façonne notre façon de communiquer, d'apprendre
+                    et de nous divertir.<br><br>
+                    Les technologies comme HTML5, CSS3 et JavaScript permettent aujourd'hui de créer des expériences
+                    multimédia riches directement dans le navigateur, sans plugins supplémentaires. Cette révolution a
+                    démocratisé la création de contenu et ouvert de nouvelles possibilités pour l'éducation, l'art et le
+                    divertissement.
+                </div>
+                <button class="read-more-btn" onclick="toggleText('text3')">Lire plus ↓</button>
+            </div>
+            <div class="text-card">
+                <span class="text-category"
+                    style="background:rgba(244,63,94,0.15);color:var(--accent-rose)">Histoire</span>
+                <h3>Le Mes Photo : Terre des Tambours</h3>
+                <p class="author">✍️ Culture & Patrimoine</p>
+                <div class="text-content" id="text4">
+                    Le Mes Photo, surnommé le « cœur de l'Afrique », est un pays riche en traditions culturelles. Les
+                    célèbres tambourinaires du Mes Photo sont inscrits au patrimoine culturel immatériel de
+                    l'UNESCO.<br><br>
+                    Le tambour sacré, appelé « ingoma », symbolise la puissance, la fertilité et la régénération du
+                    peuple. Les performances des tambourinaires sont un spectacle visuel et sonore exceptionnel, mêlant
+                    danse, musique et cérémonies traditionnelles.<br><br>
+                    Ce patrimoine culturel unique continue d'inspirer les artistes et musiciens contemporains, créant un
+                    pont entre tradition et modernité.
+                </div>
+                <button class="read-more-btn" onclick="toggleText('text4')">Lire plus ↓</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== GAMES PAGE ==================== -->
+    <div id="games-page" class="media-page">
+        <div class="page-header">
+            <a class="back-btn" onclick="showHomePage()">← Retour</a>
+            <h2 class="page-title">🎮 Jeux</h2>
+        </div>
+        <div class="media-grid">
+            <!-- Tic-Tac-Toe Game -->
+            <div class="game-container">
+                <h3>❌⭕ Tic-Tac-Toe</h3>
+                <p class="subtitle">Jouez contre l'ordinateur — essayez de gagner !</p>
+                <div class="game-score" id="ttt-status">C'est votre tour (<span
+                        style="color:#8b1a2b;font-weight:800">X</span>)</div>
+                <div id="ttt-board"></div>
+                <button class="anim-btn" onclick="initTicTacToe()">🔄 Nouvelle Partie</button>
+            </div>
+
+            <!-- Reaction Game -->
+            <div class="game-container">
+                <h3>⚡ Test de Réflexes</h3>
+                <p class="subtitle">Cliquez dès que la zone devient verte !</p>
+                <div class="game-score">Meilleur temps : <span id="best-reaction">—</span> ms</div>
+                <div id="reaction-zone" class="waiting" onclick="handleReaction()">Cliquez pour commencer</div>
+                <button class="anim-btn" onclick="startReaction()">🔄 Recommencer</button>
+            </div>
+
+            <!-- Snake Game -->
+            <div class="game-container">
+                <h3>🐍 Snake Classique</h3>
+                <p class="subtitle">Utilisez les flèches du clavier pour jouer</p>
+                <div class="game-score">Score : <span id="snake-score">0</span></div>
+                <canvas id="snake-canvas" width="320" height="320"></canvas>
+                <button class="anim-btn" onclick="initSnake()">🔄 Nouvelle Partie</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">✕</span>
+        <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">❮</button>
+        <img id="lightbox-img" src="" alt="Image agrandie">
+        <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">❯</button>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top-btn" id="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="footer-brand">LadouceMedia</div>
+                <p>Votre plateforme multimédia premium pour explorer des vidéos, audios, images, animations et jeux
+                    interactifs.</p>
+                <div class="footer-social">
+                    <a href="#" title="Facebook">📘</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="YouTube">▶️</a>
+                    <a href="#" title="Twitter">🐦</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <a href="#" onclick="showMediaPage('video-page')">🎬 Vidéos</a>
+                <a href="#" onclick="showMediaPage('audio-page')">🎵 Audio</a>
+                <a href="#" onclick="showMediaPage('image-page')">📸 Images</a>
+                <a href="#" onclick="showMediaPage('animation-page')">✨ Animations</a>
+                <a href="#" onclick="showMediaPage('text-page')">📖 Textes</a>
+                <a href="#" onclick="showMediaPage('games-page')">🎮 Jeux</a>
+            </div>
+            <div class="footer-col">
+                <h4>À Propos</h4>
+                <p>Projet réalisé par <strong style="color:var(--text-primary)">NININAHAZWE Ladouce</strong></p>
+                <p>Technologies : HTML5, CSS3, JavaScript</p>
+                <p>© 2026 — Tous droits réservés</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>LadouceMedia © 2026 — Plateforme Multimédia Premium</p>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== LOADING SCREEN ====================
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('page-loader').classList.add('hidden');
+            }, 800);
+            animateStats();
+        });
+
+        // ==================== MOBILE MENU ====================
+        function toggleMobileMenu() {
+            document.getElementById('hamburger').classList.toggle('active');
+            document.getElementById('mobile-menu').classList.toggle('active');
+        }
+        function mobileNav(page) {
+            toggleMobileMenu();
+            if (page === 'home') showHomePage();
+            else showMediaPage(page);
+        }
+
+        // ==================== SCROLL TO TOP ====================
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('scroll-top-btn');
+            if (window.scrollY > 300) btn.classList.add('visible');
+            else btn.classList.remove('visible');
+        });
+
+        // ==================== NAVIGATION ====================
+        function showMediaPage(pageId) {
+            document.getElementById('home-page').style.display = 'none';
+            document.querySelectorAll('.media-page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            const navMap = { 'video-page': 'nav-video', 'audio-page': 'nav-audio', 'image-page': 'nav-image', 'animation-page': 'nav-animation', 'text-page': 'nav-text', 'games-page': 'nav-games' };
+            if (navMap[pageId]) document.getElementById(navMap[pageId]).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (pageId === 'games-page') { initTicTacToe(); initSnake(); }
+            if (pageId === 'text-page') { animateTextCards(); }
+        }
+        function showHomePage() {
+            document.querySelectorAll('.media-page').forEach(p => p.classList.remove('active'));
+            document.getElementById('home-page').style.display = 'block';
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            document.getElementById('nav-home').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== LIGHTBOX ====================
+        let currentLightboxIndex = 0;
+        let galleryImages = [];
+
+        function openLightbox(el) {
+            galleryImages = Array.from(document.querySelectorAll('#image-page .gallery-item img'));
+            const clickedImg = el.querySelector('img');
+            currentLightboxIndex = galleryImages.indexOf(clickedImg);
+            document.getElementById('lightbox-img').src = clickedImg.src;
+            document.getElementById('lightbox').classList.add('active');
+        }
+        function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); }
+        function navigateLightbox(dir) {
+            currentLightboxIndex += dir;
+            if (currentLightboxIndex < 0) currentLightboxIndex = galleryImages.length - 1;
+            if (currentLightboxIndex >= galleryImages.length) currentLightboxIndex = 0;
+            document.getElementById('lightbox-img').src = galleryImages[currentLightboxIndex].src;
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft' && document.getElementById('lightbox').classList.contains('active')) navigateLightbox(-1);
+            if (e.key === 'ArrowRight' && document.getElementById('lightbox').classList.contains('active')) navigateLightbox(1);
+        });
+
+        // ==================== STATS COUNTER ====================
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.dataset.target);
+                let current = 0;
+                const increment = target / 40;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) { current = target; clearInterval(timer); }
+                    stat.textContent = Math.floor(current);
+                }, 40);
+            });
+        }
+
+        // ==================== ANIMATIONS ====================
+        function toggleAnim(id) { document.getElementById(id).classList.toggle('paused'); }
+
+        // ==================== TEXT ====================
+        function toggleText(id) {
+            const el = document.getElementById(id);
+            const btn = el.nextElementSibling;
+            el.classList.toggle('expanded');
+            btn.textContent = el.classList.contains('expanded') ? 'Réduire ↑' : 'Lire plus ↓';
+        }
+
+        function animateTextCards() {
+            const cards = document.querySelectorAll('#text-page .text-card');
+            cards.forEach(card => {
+                card.classList.remove('text-animated');
+                void card.offsetWidth;
+                card.classList.add('text-animated');
+            });
+        }
+
+        // ==================== TIC-TAC-TOE ====================
+        let tttBoard, tttTurn, tttGameOver;
+        const winCombos = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+
+        function initTicTacToe() {
+            tttBoard = Array(9).fill('');
+            tttTurn = 'X';
+            tttGameOver = false;
+            document.getElementById('ttt-status').innerHTML = 'C\'est votre tour (<span style="color:#8b1a2b;font-weight:800">X</span>)';
+            const board = document.getElementById('ttt-board');
+            board.innerHTML = '';
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'ttt-cell';
+                cell.dataset.index = i;
+                cell.addEventListener('click', tttClick);
+                board.appendChild(cell);
+            }
+        }
+        function tttClick() {
+            const idx = parseInt(this.dataset.index);
+            if (tttBoard[idx] || tttGameOver || tttTurn !== 'X') return;
+            makeMove(idx, 'X');
+            if (!tttGameOver) {
+                tttTurn = 'O';
+                document.getElementById('ttt-status').innerHTML = 'L\'ordinateur réfléchit...';
+                setTimeout(aiMove, 500);
+            }
+        }
+        function makeMove(idx, mark) {
+            tttBoard[idx] = mark;
+            const cells = document.querySelectorAll('.ttt-cell');
+            cells[idx].textContent = mark;
+            cells[idx].classList.add(mark === 'X' ? 'x-mark' : 'o-mark');
+            const win = checkWin(mark);
+            if (win) {
+                tttGameOver = true;
+                win.forEach(i => cells[i].classList.add('win-cell'));
+                document.getElementById('ttt-status').innerHTML = mark === 'X' ? '🎉 <span style="color:#8b1a2b">Vous avez gagné !</span>' : '🤖 <span style="color:#7ecb20">L\'ordinateur gagne !</span>';
+            } else if (tttBoard.every(c => c)) {
+                tttGameOver = true;
+                document.getElementById('ttt-status').innerHTML = '🤝 Match nul !';
+            }
+        }
+        function checkWin(mark) {
+            for (const combo of winCombos) {
+                if (combo.every(i => tttBoard[i] === mark)) return combo;
+            }
+            return null;
+        }
+        function aiMove() {
+            if (tttGameOver) return;
+            let move = findBestMove('O');
+            if (move === -1) move = findBestMove('X');
+            if (move === -1 && !tttBoard[4]) move = 4;
+            if (move === -1) {
+                const empty = tttBoard.map((v, i) => v === '' ? i : -1).filter(i => i !== -1);
+                move = empty[Math.floor(Math.random() * empty.length)];
+            }
+            makeMove(move, 'O');
+            if (!tttGameOver) {
+                tttTurn = 'X';
+                document.getElementById('ttt-status').innerHTML = 'C\'est votre tour (<span style="color:#8b1a2b;font-weight:800">X</span>)';
+            }
+        }
+        function findBestMove(mark) {
+            for (const combo of winCombos) {
+                const vals = combo.map(i => tttBoard[i]);
+                if (vals.filter(v => v === mark).length === 2 && vals.includes('')) {
+                    return combo[vals.indexOf('')];
+                }
+            }
+            return -1;
+        }
+
+        // ==================== REACTION GAME ====================
+        let reactionTimeout, reactionStart, bestReaction = Infinity, reactionState = 'idle';
+        function startReaction() {
+            const zone = document.getElementById('reaction-zone');
+            zone.className = 'waiting';
+            zone.textContent = 'Attendez le vert...';
+            reactionState = 'waiting';
+            clearTimeout(reactionTimeout);
+            reactionTimeout = setTimeout(() => {
+                zone.className = 'ready';
+                zone.textContent = 'CLIQUEZ MAINTENANT !';
+                reactionStart = Date.now();
+                reactionState = 'ready';
+            }, 1500 + Math.random() * 3000);
+        }
+        function handleReaction() {
+            if (reactionState === 'idle') { startReaction(); return; }
+            if (reactionState === 'waiting') {
+                clearTimeout(reactionTimeout);
+                document.getElementById('reaction-zone').textContent = '⚠️ Trop tôt ! Cliquez pour réessayer.';
+                document.getElementById('reaction-zone').className = 'waiting';
+                reactionState = 'idle';
+                return;
+            }
+            if (reactionState === 'ready') {
+                const time = Date.now() - reactionStart;
+                const zone = document.getElementById('reaction-zone');
+                zone.textContent = '⚡ ' + time + ' ms ! Cliquez pour réessayer.';
+                zone.className = 'waiting';
+                if (time < bestReaction) {
+                    bestReaction = time;
+                    document.getElementById('best-reaction').textContent = time;
+                }
+                reactionState = 'idle';
+            }
+        }
+
+        // ==================== SNAKE GAME ====================
+        const snakeCanvas = document.getElementById('snake-canvas');
+        const ctx = snakeCanvas.getContext('2d');
+        const gridSize = 20, tileCount = 16;
+        let snake, food, dx, dy, snakeScore, snakeTimer;
+
+        function initSnake() {
+            clearInterval(snakeTimer);
+            snake = [{ x: 8, y: 8 }]; dx = 1; dy = 0; snakeScore = 0;
+            document.getElementById('snake-score').textContent = '0';
+            placeFood();
+            snakeTimer = setInterval(gameLoop, 250);
+        }
+        function placeFood() {
+            food = { x: Math.floor(Math.random() * tileCount), y: Math.floor(Math.random() * tileCount) };
+        }
+        function gameLoop() {
+            const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+            if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount) { clearInterval(snakeTimer); return; }
+            for (let s of snake) if (s.x === head.x && s.y === head.y) { clearInterval(snakeTimer); return; }
+            snake.unshift(head);
+            if (head.x === food.x && head.y === food.y) {
+                snakeScore++; document.getElementById('snake-score').textContent = snakeScore;
+                placeFood();
+            } else { snake.pop(); }
+            ctx.fillStyle = 'rgba(10,10,26,0.85)'; ctx.fillRect(0, 0, 320, 320);
+            ctx.fillStyle = '#d2691e'; ctx.beginPath();
+            ctx.arc(food.x * gridSize + gridSize / 2, food.y * gridSize + gridSize / 2, gridSize / 2 - 2, 0, Math.PI * 2);
+            ctx.fill();
+            snake.forEach((s, i) => {
+                ctx.fillStyle = i === 0 ? '#7ecb20' : '#5fa318';
+                ctx.fillRect(s.x * gridSize + 1, s.y * gridSize + 1, gridSize - 2, gridSize - 2);
+            });
+        }
+        document.addEventListener('keydown', e => {
+            switch (e.key) {
+                case 'ArrowUp': if (dy !== 1) { dx = 0; dy = -1; } break;
+                case 'ArrowDown': if (dy !== -1) { dx = 0; dy = 1; } break;
+                case 'ArrowLeft': if (dx !== 1) { dx = -1; dy = 0; } break;
+                case 'ArrowRight': if (dx !== -1) { dx = 1; dy = 0; } break;
+            }
+        });
+    </script>
+
+</body>
+
+</html>
